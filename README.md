@@ -5,7 +5,11 @@ Sistema web assíncrono para correção automática de provas via **Gemini Visio
 
 ## Demonstração
 
-![Demonstração em vídeo](http://github.com/matheusjk/avaliador-ia/blob/main/video.mp4)
+<div align="center">
+  <video src="https://github.com/matheusjk/avaliador-ia/blob/main/video.mp4" width="100%" controls>
+    Seu navegador não suporta a tag de vídeo.
+  </video>
+</div>
 
 
 ##
