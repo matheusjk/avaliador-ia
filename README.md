@@ -1,1 +1,41 @@
-# avaliador-ia
+# Avaliador Educacional IA (FastAPI + PostgreSQL + Bootstrap 5.3 + Gemini Vision)
+
+Sistema web assíncrono para correção automática de provas via **Gemini Vision API** com separação de perfis (**Professor/Admin** e **Aluno**), validação estrita de arquivos (`.pdf`, `.doc`, `.docx`) e geração de relatório pedagógico e plano de estudos exclusivo para o professor.
+
+
+## Demonstração
+
+<div align="center">
+  <video src="https://github.com/tela.mp4" width="720" controls>
+    Seu navegador não suporta a exibição de vídeos.
+  </video>
+</div>
+
+
+-- 
+
+## Requisitos
+- Docker e Docker Compose (Docker Desktop no Windows ou Docker Engine no Linux)
+- Chave de API do Google Gemini (`GEMINI_API_KEY`)
+
+## Como rodar (Windows e Linux)
+
+1. Copie o arquivo de variáveis de ambiente:
+   - **Linux / macOS:**
+     ```bash
+     cp .env.example .env
+     ```
+   - **Windows (PowerShell ou CMD):**
+     ```cmd
+     copy .env.example .env
+     ```
+2. Edite o arquivo `.env` e informe sua `GEMINI_API_KEY`.
+3. Suba o ambiente com Docker Compose:
+   ```bash
+   docker compose up --build -d
+   ```
+4. Acesse no navegador: `http://localhost:8000`
+
+## Contas de teste pré-criadas
+- **Professor (Admin):** `professor@escola.com` / `prof123`
+- **Aluno:** `aluno@escola.com` / `aluno123`

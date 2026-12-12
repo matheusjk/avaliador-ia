@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Relatório Pedagógico — {{ submission.aluno.nome }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <a href="/professor" class="btn btn-outline-secondary btn-sm mb-2">
+            <i class="bi bi-arrow-left me-1"></i>Voltar ao Painel
+        </a>
+        <h3 class="fw-bold mb-0">Relatório Educacional e Plano Pedagógico</h3>
+        <p class="text-muted mb-0">
+            Aluno: <strong>{{ submission.aluno.nome }}</strong> |
+            Prova: <strong>{{ submission.exam.titulo }}</strong> ({{ submission.exam.disciplina }})
+        </p>
+    </div>
+    <div class="text-end">
+        <div class="small text-muted">Nota Final</div>
+        <span class="badge {% if submission.nota < 5 %}bg-danger{% elif submission.nota < 7 %}bg-warning text-dark{% else %}bg-success{% endif %} fs-3 px-4 py-2">
+            {{ "%.1f"|format(submission.nota) }} / 10
+        </span>
+    </div>
+</div>
+
+{% if submission.alerta_abaixo_de_5 %}
+<div class="alert alert-danger border-danger shadow-sm mb-4">
+    <h5 class="alert-heading fw-bold">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>Alerta Pedagógico: Nota abaixo de 5.0
+    </h5>
+    <p class="mb-0">
+        Este aluno atingiu nota inferior ao mínimo esperado. Utilize o plano de recuperação intensiva abaixo
+        para intervenção direta em sala de aula.
+    </p>
+</div>
+{% endif %}
+
+<div class="card shadow-sm p-4 mb-4">
+    <h5 class="fw-bold text-primary mb-2"><i class="bi bi-journal-text me-2"></i>Resumo Geral do Desempenho</h5>
+    <p class="mb-0">{{ submission.resumo_geral }}</p>
+</div>
+
+<div class="card shadow-sm p-4 mb-4">
+    <h5 class="fw-bold text-primary mb-3">
+        <i class="bi bi-list-check me-2"></i>Análise Ponto a Ponto e Orientação Didática
+    </h5>
+    <div class="accordion" id="accordionQuestoes">
+        {% for item in submission.analise_pontos %}
+        <div class="accordion-item">
+            <h2 class="accordion-header">
+                <button class="accordion-button {% if not loop.first %}collapsed{% endif %}" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#q-{{ loop.index }}">
+                    <span class="me-2 fw-semibold">{{ item.questao }}</span>
+                    {% if item.status == 'Acertou' %}
+                    <span class="badge bg-success">{{ item.status }}</span>
+                    {% elif item.status == 'Parcial' %}
+                    <span class="badge bg-warning text-dark">{{ item.status }}</span>
+                    {% else %}
+                    <span class="badge bg-danger">{{ item.status }}</span>
+                    {% endif %}
+                </button>
+            </h2>
+            <div id="q-{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}">
+                <div class="accordion-body">
+                    <p><strong>Resposta do Aluno:</strong> {{ item.resposta_aluno }}</p>
+                    <p><strong>Onde o Aluno Pode Melhorar:</strong> {{ item.onde_melhorar }}</p>
+                    <div class="p-3 bg-light rounded border-start border-4 border-primary">
+                        <strong><i class="bi bi-lightbulb text-primary me-1"></i>Abordagem Didática Recomendada:</strong><br>
+                        {{ item.abordagem_didatica }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="card shadow-sm p-4 border-top border-4 {% if submission.alerta_abaixo_de_5 %}border-danger{% else %}border-primary{% endif %}">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">
+            <i class="bi bi-calendar2-check me-2"></i>Plano de Melhoria de Estudos para Sala de Aula
+        </h5>
+        <span class="badge {% if submission.alerta_abaixo_de_5 %}bg-danger{% else %}bg-info text-dark{% endif %}">
+            {{ submission.plano_pedagogico.nivel_prioridade }}
+        </span>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <h6 class="fw-bold">Objetivos de Aprendizagem</h6>
+            <ul>
+                {% for obj in submission.plano_pedagogico.objetivos_aprendizagem %}
+                <li>{{ obj }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h6 class="fw-bold">Atividades Práticas em Sala de Aula</h6>
+            <ul>
+                {% for atv in submission.plano_pedagogico.atividades_sala_aula %}
+                <li>{{ atv }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="col-12">
+            <h6 class="fw-bold">Estratégia Didática</h6>
+            <p class="p-3 bg-light rounded">{{ submission.plano_pedagogico.estrategia_didatica }}</p>
+        </div>
+        <div class="col-12">
+            <h6 class="fw-bold">Cronograma Sugerido</h6>
+            <ol class="mb-0">
+                {% for etapa in submission.plano_pedagogico.cronograma_sugerido %}
+                <li class="mb-1">{{ etapa }}</li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+</div>
+{% endblock %}

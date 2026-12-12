@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Login — Avaliador IA{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-md-6 col-lg-5">
+        <div class="text-center mb-4">
+            <i class="bi bi-mortarboard-fill text-primary" style="font-size: 3rem;"></i>
+            <h2 class="fw-bold mt-2">Avaliador Educacional IA</h2>
+            <p class="text-muted">Correção automática com Gemini Vision e apoio pedagógico</p>
+        </div>
+
+        <div class="card shadow-sm p-4">
+            {% if erro %}
+            <div class="alert alert-danger py-2">{{ erro }}</div>
+            {% endif %}
+            {% if sucesso %}
+            <div class="alert alert-success py-2">{{ sucesso }}</div>
+            {% endif %}
+
+            <ul class="nav nav-pills nav-fill mb-4" id="authTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-login" type="button">
+                        Entrar
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-register" type="button">
+                        Criar Conta
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="tab-login">
+                    <form method="post" action="/login">
+                        <div class="mb-3">
+                            <label class="form-label">E-mail</label>
+                            <input type="email" name="email" class="form-control" required placeholder="seu@email.com">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Senha</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Acessar Sistema
+                        </button>
+                    </form>
+
+                    <div class="mt-4 p-3 bg-light rounded small text-muted">
+                        <strong>Contas de teste pré-criadas:</strong><br>
+                        Professor (Admin): <code>professor@escola.com</code> / <code>prof123</code><br>
+                        Aluno: <code>aluno@escola.com</code> / <code>aluno123</code>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="tab-register">
+                    <form method="post" action="/register">
+                        <div class="mb-3">
+                            <label class="form-label">Nome completo</label>
+                            <input type="text" name="nome" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">E-mail</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Senha</label>
+                            <input type="password" name="password" class="form-control" minlength="6" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Perfil</label>
+                            <select name="role" class="form-select" required>
+                                <option value="aluno">Aluno</option>
+                                <option value="professor">Professor (Admin)</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 py-2">Cadastrar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Área do Aluno{% endblock %}
+
+{% block content %}
+{% if msg %}
+<div class="alert alert-success alert-dismissible fade show">
+    <i class="bi bi-check-circle-fill me-2"></i>{{ msg }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endif %}
+{% if erro %}
+<div class="alert alert-danger alert-dismissible fade show">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ erro }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endif %}
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card shadow-sm p-4">
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-cloud-upload text-primary me-2"></i>Enviar Prova Preenchida
+            </h5>
+            {% if exams %}
+            <form method="post" action="/aluno/enviar-prova" enctype="multipart/form-data" id="form-aluno">
+                <div class="mb-3">
+                    <label class="form-label">Selecione a Avaliação</label>
+                    <select name="exam_id" class="form-select" required>
+                        {% for exam in exams %}
+                        <option value="{{ exam.id }}">{{ exam.disciplina }} — {{ exam.titulo }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Arquivo da Prova (apenas PDF, DOC ou DOCX)</label>
+                    <input type="file" name="prova" id="input-prova" class="form-control"
+                           accept=".pdf,.doc,.docx" required>
+                    <div class="form-text">
+                        Extensões aceitas: <strong>.pdf, .doc, .docx</strong> (máx. 15 MB). Outros formatos serão bloqueados.
+                    </div>
+                    <div class="text-danger small mt-1 d-none" id="erro-extensao">
+                        Formato inválido! Selecione apenas arquivos .pdf, .doc ou .docx.
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2" id="btn-enviar">
+                    <i class="bi bi-send-check me-1"></i>Enviar para Correção
+                </button>
+            </form>
+            {% else %}
+            <div class="alert alert-info mb-0">
+                Nenhuma prova com gabarito foi cadastrada pelo professor ainda.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card shadow-sm p-4">
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-award text-primary me-2"></i>Minhas Notas (0 a 10)
+            </h5>
+            {% if minhas_notas %}
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Prova</th>
+                            <th>Arquivo Enviado</th>
+                            <th>Data</th>
+                            <th class="text-center">Nota</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in minhas_notas %}
+                        <tr>
+                            <td>
+                                <div class="fw-semibold">{{ item.prova }}</div>
+                                <small class="text-muted">{{ item.disciplina }}</small>
+                            </td>
+                            <td class="small text-muted">{{ item.arquivo }}</td>
+                            <td class="small">{{ item.data.strftime('%d/%m/%Y %H:%M') }}</td>
+                            <td class="text-center">
+                                {% if item.nota < 5 %}
+                                <span class="badge bg-danger score-badge">{{ "%.1f"|format(item.nota) }} / 10</span>
+                                {% elif item.nota < 7 %}
+                                <span class="badge bg-warning text-dark score-badge">{{ "%.1f"|format(item.nota) }} / 10</span>
+                                {% else %}
+                                <span class="badge bg-success score-badge">{{ "%.1f"|format(item.nota) }} / 10</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-muted mb-0">Você ainda não enviou nenhuma prova.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const inputProva = document.getElementById("input-prova");
+const erroExt = document.getElementById("erro-extensao");
+const formAluno = document.getElementById("form-aluno");
+const btnEnviar = document.getElementById("btn-enviar");
+const permitidas = [".pdf", ".doc", ".docx"];
+
+if (inputProva) {
+    inputProva.addEventListener("change", () => {
+        const nome = (inputProva.value || "").toLowerCase();
+        const valida = permitidas.some(ext => nome.endsWith(ext));
+        if (!valida && nome !== "") {
+            erroExt.classList.remove("d-none");
+            inputProva.value = "";
+        } else {
+            erroExt.classList.add("d-none");
+        }
+    });
+}
+
+if (formAluno) {
+    formAluno.addEventListener("submit", () => {
+        btnEnviar.disabled = true;
+        btnEnviar.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Corrigindo com Gemini Vision...';
+    });
+}
+</script>
+{% endblock %}
