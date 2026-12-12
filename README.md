@@ -5,14 +5,34 @@ Sistema web assíncrono para correção automática de provas via **Gemini Visio
 
 ## Demonstração
 
-<div align="center">
-  <video src="https://github.com/matheusjk/avaliador-ia/blob/main/tela.mp4" width="100%" controls>
-    Seu navegador não suporta a tag de vídeo.
-  </video>
-</div>
-
+<p align="center">
+  <img src="./prints_tela/20261211230612.png" alt="" width="600" />
+</p>
 
 ##
+
+<p align="center">
+  <img src="./prints_tela/20261211230632.png" alt="" width="600" />
+</p>
+
+##
+
+<p align="center">
+  <img src="./prints_tela/20261211230644.png" alt="" width="600" />
+</p>
+
+##
+
+<p align="center">
+  <img src="./prints_tela/20261211230655.png" alt="" width="600" />
+</p>
+
+##
+
+<p align="center">
+  <img src="./prints_tela/20261211230707.png" alt="" width="600" />
+</p>
+
 
 --
 
