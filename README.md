@@ -61,3 +61,13 @@ Sistema web assíncrono para correção automática de provas via **Gemini Visio
 ## Contas de teste pré-criadas
 - **Professor (Admin):** `professor@escola.com` / `prof123`
 - **Aluno:** `aluno@escola.com` / `aluno123`
+
+
+## Modelo do .env
+- GEMINI_API_KEY=suaapikeyaqui
+- GEMINI_MODEL=nomemodelo
+- SECRET_KEY=suasecretgerada
+- DATABASE_URL=postgresql+asyncpg://user:password@db:5432/nomedobancodedados
+- POSTGRES_USER=user
+- POSTGRES_PASSWORD=senha
+- POSTGRES_DB=banco
