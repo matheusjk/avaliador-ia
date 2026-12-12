@@ -5,14 +5,12 @@ Sistema web assíncrono para correção automática de provas via **Gemini Visio
 
 ## Demonstração
 
-<div align="center">
-  <video src="https://github.com/tela.mp4" width="720" controls>
-    Seu navegador não suporta a exibição de vídeos.
-  </video>
-</div>
+![Demonstração em vídeo](video.mp4)
 
 
--- 
+##
+
+--
 
 ## Requisitos
 - Docker e Docker Compose (Docker Desktop no Windows ou Docker Engine no Linux)
