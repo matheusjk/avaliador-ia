@@ -6,31 +6,31 @@ Sistema web assíncrono para correção automática de provas via **Gemini Visio
 ## Demonstração
 
 <p align="center">
-  <img src="./prints_tela/20261211230612.png" alt="" width="600" />
+  <img src="./prints_tela/20261211230612.png" alt="" width="960" height="720" />
 </p>
 
 ##
 
 <p align="center">
-  <img src="./prints_tela/20261211230632.png" alt="" width="600" />
+  <img src="./prints_tela/20261211230632.png" alt=""width="960" height="720" />
 </p>
 
 ##
 
 <p align="center">
-  <img src="./prints_tela/20261211230644.png" alt="" width="600" />
+  <img src="./prints_tela/20261211230644.png" alt=""width="960" height="720" />
 </p>
 
 ##
 
 <p align="center">
-  <img src="./prints_tela/20261211230655.png" alt="" width="600" />
+  <img src="./prints_tela/20261211230655.png" alt="" width="960" height="720" />
 </p>
 
 ##
 
 <p align="center">
-  <img src="./prints_tela/20261211230707.png" alt="" width="600" />
+  <img src="./prints_tela/20261211230707.png" alt="" width="960" height="720" />
 </p>
 
 
