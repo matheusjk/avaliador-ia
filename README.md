@@ -5,9 +5,9 @@ Sistema web assíncrono para correção automática de provas via **Gemini Visio
 
 ## Demonstração
 
-<p align="center">
+<!-- <p align="center">
   <img src="./prints_tela/20261211230612.png" alt="" width="960" height="720" />
-</p>
+</p> -->
 
 ##
 
